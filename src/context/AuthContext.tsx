@@ -11,12 +11,12 @@ const STORAGE_TOKEN_KEY = '@AppSaaS:token';
 interface UserProps {
   id: string;
   name: string;
-  tenant_id: string;
 }
 
 // Interface para definir o que o contexto irá prover
 interface AuthContextData {
   user: UserProps | null;
+  companyLogo: string | null;
   loading: boolean;
   loginError: string;
   signIn: ({ email, password }: SignInProps) => Promise<void>;
@@ -31,6 +31,22 @@ function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProps | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [loginError, setLoginError] = useState<string>("");
+  const [companyLogo, setCompanyLogo] = useState<string | null>(null);
+
+  // Busca o logo cadastrado nas configurações da empresa (SVG não é suportado pelo <Image>)
+  const loadCompanyLogo = useCallback(async () => {
+    try {
+      const response = await apisos.get('empresa');
+      const logo: string | null = response.data?.data?.logo ?? null;
+      setCompanyLogo(
+        logo && !logo.toLowerCase().endsWith('.svg')
+          ? `${process.env.EXPO_PUBLIC_SERVER_IP}/storage/logos/${logo}`
+          : null
+      );
+    } catch {
+      setCompanyLogo(null);
+    }
+  }, []);
 
   // Armazena usuário no storage
   async function storeUser(data: UserProps) {
@@ -53,9 +69,12 @@ function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       setApiAuthToken(storageToken);
+      if (storageToken) {
+        loadCompanyLogo();
+      }
     }
     loadStorage();
-  }, []);
+  }, [loadCompanyLogo]);
 
   const signIn = useCallback(async ({ email, password }: SignInProps) => {
     setLoading(true);
@@ -79,27 +98,29 @@ function AuthProvider({ children }: { children: ReactNode }) {
 
       const userData: UserProps = {
         id: result.id,
-        name: result.name, // Ajustado de 'nome' para 'name'
-        tenant_id: result.tenant_id
+        name: result.name,
       };
 
       await Promise.all([storeUser(userData), storeToken(access_token)]);
       setApiAuthToken(access_token);
       setUser(userData);
+      loadCompanyLogo();
       router.replace('/home'); // Navega para a home após o login
 
-    } catch (err) {
-      setLoginError('E-mail e/ou senha inválidos.');
+    } catch (err: any) {
+      console.log('Erro no login:', apisos.defaults.baseURL, err?.message, err?.response?.status, JSON.stringify(err?.response?.data));
+      setLoginError(err?.response ? 'E-mail e/ou senha inválidos.' : 'Não foi possível conectar ao servidor.');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [loadCompanyLogo]);
 
   async function signOut() {
     const serverLogout = apisos.get('logoutuser').catch(() => undefined);
 
     setApiAuthToken(null);
     setUser(null);
+    setCompanyLogo(null);
     router.replace('/'); // Volta para a tela de login
 
     await Promise.allSettled([
@@ -110,7 +131,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, loginError, signIn, signOut }}>
+    <AuthContext.Provider value={{ user, companyLogo, loading, loginError, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,9 +1,8 @@
-import { AuthContext } from '@/context/AuthContext';
 import apisos from '@/services/apisos';
 import * as ImagePicker from 'expo-image-picker';
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { BookImageIcon, CameraIcon, ImageIcon, RotateCcw, Trash2, X, ZoomIn, ZoomOut } from 'lucide-react-native';
-import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Animated, Image, Modal, PanResponder, Pressable, ScrollView, StatusBar, Text, View } from "react-native";
 
 interface ImageItem {
@@ -140,7 +139,6 @@ function ZoomableImageModal({ uri, onClose }: { uri: string | null; onClose: () 
 }
 
 const Images = () => {
-  const { user } = useContext(AuthContext);
   const { order } = useLocalSearchParams<{ order: string }>();
   const height = StatusBar.currentHeight;
   const [loading, setLoading] = useState<boolean>(false);
@@ -187,9 +185,8 @@ const Images = () => {
 
     setLoading(true);
     await apisos.post('upload', {
-      order_number: order,
+      order_id: order,
       filename: image,
-      tenant_id: user?.tenant_id
     }).then((res) => {
       getShowImages();
       Alert.alert(

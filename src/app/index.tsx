@@ -69,7 +69,7 @@ const Login = () => {
               />
             </View>
             <Text className="mt-[22px] text-xs font-black uppercase text-white/70">Imagens da OS</Text>
-            <Text className="mt-1 text-[31px] font-black leading-[38px] text-white">VetorOS Imagem</Text>
+            <Text className="mt-1 text-[31px] font-black leading-[38px] text-white">EplusOS Imagem</Text>
             <Text className="mt-3 text-[15px] font-semibold leading-[22px] text-white/80">
               Busque ordens de serviço e anexe registros visuais com rapidez.
             </Text>

@@ -17,7 +17,6 @@ import {
 
 interface SearchResultItem {
   id: number;
-  order_number: string;
   service_status: string;
   customer?: {
     name: string;
@@ -37,12 +36,7 @@ const Home = () => {
   const normalizedOrderNumber = orderNumber.trim()
 
   const sortByOrderNumber = (items: SearchResultItem[]) => {
-    return [...items].sort((first, second) =>
-      first.order_number.localeCompare(second.order_number, undefined, {
-        numeric: true,
-        sensitivity: 'base',
-      })
-    )
+    return [...items].sort((first, second) => first.id - second.id)
   }
 
   const handleSearch = async () => {
@@ -156,7 +150,7 @@ const Home = () => {
           <View className="w-full">
             {searchResult.map((item) => (
               <View
-                key={item.order_number}
+                key={item.id}
                 className="bg-card px-5 mb-3 py-4 rounded-2xl border border-border shadow-md shadow-black/30"
               >
                 <View className="flex-row items-start justify-between">
@@ -164,7 +158,7 @@ const Home = () => {
                     <Text className="text-muted-foreground text-xs uppercase font-bold">Ordem de serviço</Text>
                   </View>
                   <View className="rounded-full bg-accent px-3 py-1">
-                    <Text className="text-accent-foreground text-xs font-bold">{item.order_number}</Text>
+                    <Text className="text-accent-foreground text-xs font-bold">{item.id}</Text>
                   </View>
                 </View>
 
@@ -183,7 +177,7 @@ const Home = () => {
                 </View>
 
                 <Link
-                  href={{ pathname: "/images", params: { order: item.order_number } }}
+                  href={{ pathname: "/images", params: { order: String(item.id) } }}
                   asChild
                 >
                   <TouchableOpacity className="mt-5 h-12 flex-row items-center justify-center gap-2 bg-primary rounded-xl active:opacity-80">

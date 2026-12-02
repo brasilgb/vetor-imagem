@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "VetorOS Imagem",
-    "slug": "vetorosimagem",
+    "name": "EplusOS Imagem",
+    "slug": "eplusosimagem",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/adaptive-icon.png",
-    "scheme": "vetorimage",
+    "scheme": "eplusosimagem",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
@@ -15,7 +15,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.andersonbrodrigues.vetorosimagem",
+      "bundleIdentifier": "com.andersonbrodrigues.eplusosimagem",
       "backgroundColor": "#0b1220"
     },
     "android": {
@@ -29,7 +29,7 @@
       "permissions": [
         "android.permission.RECORD_AUDIO"
       ],
-      "package": "com.andersonbrodrigues.vetorosimagem"
+      "package": "com.andersonbrodrigues.eplusosimagem"
     },
     "web": {
       "bundler": "metro",
@@ -64,10 +64,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "033affd3-9cf7-47f6-810b-6c8ae85b14ee"
-      }
+      "router": {}
     }
   }
 }

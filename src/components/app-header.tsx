@@ -13,7 +13,7 @@ interface AppHeaderProps {
 }
 
 const AppHeader = ({ back, close, logout, user }: AppHeaderProps) => {
-    const { signOut } = useContext(AuthContext);
+    const { signOut, companyLogo } = useContext(AuthContext);
     const insets = useSafeAreaInsets();
 
     return (
@@ -39,10 +39,11 @@ const AppHeader = ({ back, close, logout, user }: AppHeaderProps) => {
                     </TouchableOpacity>
                 )}
             </View>
-            <View className="h-10 w-10 items-center justify-center rounded-lg">
+            <View className="h-10 flex-1 items-center justify-center rounded-lg">
                 <Image
-                    source={require('@/assets/images/logo.png')}
-                    style={{ width: 32, height: 32 }}
+                    source={companyLogo ? { uri: companyLogo } : require('@/assets/images/logo.png')}
+                    style={companyLogo ? { width: 140, height: 40 } : { width: 32, height: 32 }}
+                    resizeMode="contain"
                 />
             </View>
             <View className='w-11 items-end'>
